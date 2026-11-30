@@ -3,3 +3,6 @@ node_modules
 .vscode
 .next
 .DS_Store
+
+# Local locize-cli configuration (may hold a key)
+.locize

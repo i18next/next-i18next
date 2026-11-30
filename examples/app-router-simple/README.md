@@ -17,6 +17,10 @@ npm install
 npm run dev
 ```
 
+## Syncing with Locize
+
+The `migrateToLocize` and `syncLocales` scripts carry no API key: the locize-cli reads it from `LOCIZE_API_KEY` in the environment, or `apiKey` in a `.locize` file (gitignored).
+
 ## Blog post
 
 There's also a [blog post](https://www.locize.com/blog/i18n-next-app-router?utm_source=next_i18next_app_router_simple_readme&utm_medium=github&utm_campaign=examples_app_router_simple_readme) describing the i18n approach in more detail.
