@@ -72,40 +72,6 @@ const Homepage = (
               />
             </a>
           </div>
-
-          <div className="card">
-            <h3 className="card-title">
-              {t('blog.optimized.question')}
-            </h3>
-            <p className="card-text">
-              <Trans i18nKey="blog.optimized.answer">
-                Then you may have a look at
-                <a href={t('blog.optimized.link')}>this blog post</a>
-                .
-              </Trans>
-            </p>
-            <a href={t('blog.optimized.link')}>
-              <img
-                className="card-img"
-                src="https://www.locize.com/img/blog/next-i18next/next-i18next.jpg"
-              />
-            </a>
-          </div>
-          <div className="card">
-            <h3 className="card-title">{t('blog.ssg.question')}</h3>
-            <p className="card-text">
-              <Trans i18nKey="blog.ssg.answer">
-                Then you may have a look at
-                <a href={t('blog.ssg.link')}>this blog post</a>.
-              </Trans>
-            </p>
-            <a href={t('blog.ssg.link')}>
-              <img
-                className="card-img"
-                src="https://www.locize.com/img/blog/next-i18n-static/title.jpg"
-              />
-            </a>
-          </div>
         </div>
         <hr style={{ marginTop: 20, width: '90%' }} />
         <div>

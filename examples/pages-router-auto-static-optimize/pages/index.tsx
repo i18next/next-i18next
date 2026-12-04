@@ -54,41 +54,6 @@ const Homepage = (
               />
             </a>
           </div>
-          <div style={{ width: '33%' }}>
-            <h3 style={{ minHeight: 70 }}>
-              {t('blog.optimized.question')}
-            </h3>
-            <p>
-              <Trans i18nKey="blog.optimized.answer">
-                Then you may have a look at
-                <a href={t('blog.optimized.link')}>this blog post</a>
-                .
-              </Trans>
-            </p>
-            <a href={t('blog.optimized.link')}>
-              <img
-                style={{ width: '50%' }}
-                src="https://www.locize.com/img/blog/next-i18next/next-i18next.jpg"
-              />
-            </a>
-          </div>
-          <div style={{ width: '33%' }}>
-            <h3 style={{ minHeight: 70 }}>
-              {t('blog.ssg.question')}
-            </h3>
-            <p>
-              <Trans i18nKey="blog.ssg.answer">
-                Then you may have a look at
-                <a href={t('blog.ssg.link')}>this blog post</a>.
-              </Trans>
-            </p>
-            <a href={t('blog.ssg.link')}>
-              <img
-                style={{ width: '50%' }}
-                src="https://www.locize.com/img/blog/next-i18n-static/title.jpg"
-              />
-            </a>
-          </div>
         </div>
         <hr style={{ marginTop: 20, width: '90%' }} />
         <div>

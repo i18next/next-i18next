@@ -27,12 +27,6 @@
   "blog.appDir.question": "Are you using the Next.js App Router?",
   "blog.appDir.answer": "Then check out <1>this blog post</1>.",
   "blog.appDir.link": "https://www.locize.com/blog/i18n-next-app-router",
-  "blog.optimized.question": "Do you like to unleash some super powers to have all side optimized translations?",
-  "blog.optimized.answer": "Then you may have a look at <1>this blog post</1>.",
-  "blog.optimized.link": "https://www.locize.com/blog/next-i18next",
-  "blog.ssg.question": "Do you want to use SSG (next export)?",
-  "blog.ssg.answer": "Then you may have a look at <1>this blog post</1>.",
-  "blog.ssg.link": "https://www.locize.com/blog/next-i18n-static",
   "blog.mcp.question": "Using AI coding assistants like Claude or Cursor?",
   "blog.mcp.answer": "Check out <1>this blog post</1> to learn more.",
   "blog.mcp.link": "https://www.locize.com/blog/mcp-server"

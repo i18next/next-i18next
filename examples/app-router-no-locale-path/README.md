@@ -24,6 +24,6 @@ The `migrateToLocize` and `syncLocales` scripts carry no API key: the locize-cli
 
 ## Blog post
 
-This example was originally based on this [blog post](https://www.locize.com/blog/next-app-dir-i18n?utm_source=next_i18next_app_router_no_locale_path_readme&utm_medium=github&utm_campaign=examples_app_router_no_locale_path_readme) and [discussion](https://github.com/i18next/next-app-dir-i18next-example/issues/12).
+This example was originally based on this [discussion](https://github.com/i18next/next-app-dir-i18next-example/issues/12). A [blog post](https://www.locize.com/blog/i18n-next-app-router?utm_source=next_i18next_app_router_no_locale_path_readme&utm_medium=github&utm_campaign=examples_app_router_no_locale_path_readme) describes i18n with the Next.js App Router in more detail.
 
-[![](https://www.locize.com/img/blog/next-app-dir-i18n/next-app-dir-i18n.jpg)](https://www.locize.com/blog/next-app-dir-i18n?utm_source=next_i18next_app_router_no_locale_path_readme&utm_medium=github&utm_campaign=examples_app_router_no_locale_path_readme)
+[![](https://www.locize.com/img/blog/i18n-next-app-router/i18n-next-app-router.jpg)](https://www.locize.com/blog/i18n-next-app-router?utm_source=next_i18next_app_router_no_locale_path_readme&utm_medium=github&utm_campaign=examples_app_router_no_locale_path_readme)
