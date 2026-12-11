@@ -1,4 +1,4 @@
-## Unreleased
+## 16.5.3
 
 - **App Router: `getT()` matches the language header and the `lng` option against `supportedLngs`** - a client could send `x-i18next-current-language` itself (with `x-i18next-rewritten`, or on routes the proxy skips), and with `nonExplicitSupportedLngs` each made-up code stayed in the shared i18next instance; an unsupported `lng` now gives `fallbackLng`, whose texts it showed before, and `cimode` stays as it is. The default file loader also refuses paths outside the locale folder.
 
