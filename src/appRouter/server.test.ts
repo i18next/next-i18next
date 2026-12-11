@@ -797,6 +797,52 @@ describe('server', () => {
     })
   })
 
+  describe('language codes from outside', () => {
+    const headerValue = (value: string) => {
+      mockHeaders.mockImplementation(async () => ({
+        get: jest.fn((name: string) => (name === 'x-i18next-current-language' ? value : null)),
+      }))
+    }
+
+    it('matches the language header against supportedLngs, like the cookie', async () => {
+      initServerI18next({ supportedLngs: ['en', 'de'], fallbackLng: 'en', nonExplicitSupportedLngs: true })
+      headerValue('en-../../../../etc')
+      const { lng } = await getT('common')
+      expect(lng).toBe('en')
+      expect(mockLoadLanguages).toHaveBeenCalledWith('en')
+      expect(mockGetFixedT).toHaveBeenCalledWith('en', 'common', undefined)
+    })
+
+    it('falls back from an unsupported language header to the cookie, then fallbackLng', async () => {
+      initServerI18next({ supportedLngs: ['en', 'de'], fallbackLng: 'de' })
+      headerValue('xx')
+      const { lng } = await getT('common')
+      expect(lng).toBe('de')
+    })
+
+    it('matches the lng option against supportedLngs, falls back to fallbackLng, and keeps cimode', async () => {
+      initServerI18next({ supportedLngs: ['en', 'de'], fallbackLng: 'en', nonExplicitSupportedLngs: true })
+      expect((await getT('common', { lng: 'de-AT' })).lng).toBe('de')
+      expect((await getT('common', { lng: 'en-../../secret' })).lng).toBe('en')
+      expect((await getT('common', { lng: 'xx' })).lng).toBe('en')
+      expect((await getT('common', { lng: 'cimode' })).lng).toBe('cimode')
+      expect(mockLoadLanguages).not.toHaveBeenCalledWith(expect.stringContaining('..'))
+    })
+
+    it('the default file loader reads only inside the locale folder', async () => {
+      const resourcesToBackend = require('i18next-resources-to-backend').default
+      resourcesToBackend.mockClear()
+      initServerI18next({ supportedLngs: ['en', 'de'], fallbackLng: 'en' })
+      await getT()
+      const load = resourcesToBackend.mock.calls[0][0]
+      for (const [lng, ns] of [['en-../../../../etc', 'common'], ['en', '../../package'], ['en\0', 'common'], ['..', 'common']]) {
+        await expect(load(lng, ns)).rejects.toThrow('next-i18next: refused to read')
+      }
+      // a code of the usual shape still goes to the file system (no such file in the test)
+      await expect(load('en', 'common')).rejects.toThrow('Could not read locale file')
+    })
+  })
+
   describe('getResources', () => {
     it('extracts all resources from store', () => {
       const resources = getResources(mockInstance as any)

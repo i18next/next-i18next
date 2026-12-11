@@ -59,21 +59,38 @@ function hasCustomBackend(plugins: any[]): boolean {
   return plugins.some((b: Module) => b.type === 'backend')
 }
 
+// i18next's isSafeLanguageCode (27+), here as well for apps on an older i18next; a namespace may hold
+// `/` for a sub folder, but not as its first character, a backslash or a control character
+const SAFE_LANGUAGE = /^[A-Za-z0-9_@.-]{1,128}$/
+// eslint-disable-next-line no-control-regex
+const SAFE_NAMESPACE = /^[^/\\\x00-\x1F\x7F][^\\\x00-\x1F\x7F]{0,255}$/
+
 function createResourceBackend(config: NormalizedConfig) {
   if (config.resourceLoader) {
     return resourcesToBackend(config.resourceLoader)
   }
   return resourcesToBackend(async (language: string, namespace: string) => {
+    // The language and the namespace become path segments: only the shape of a language code
+    // (as i18next accepts it) and of a namespace (which may hold `/` for a sub folder), never
+    // `..`, a backslash or a control character, so no value reads a file outside the locale folder
+    const knownLanguage = SAFE_LANGUAGE.test(language) || config.supportedLngs.includes(language)
+    if (!knownLanguage || !SAFE_NAMESPACE.test(namespace) || `${language}/${namespace}`.includes('..')) {
+      throw new Error(`next-i18next: refused to read the locale file of language "${String(language).slice(0, 64)}" and namespace "${String(namespace).slice(0, 64)}"`)
+    }
     const filePath = `${config.localePath}/${config.localeStructure
       .replace('{{lng}}', language)
       .replace('{{ns}}', namespace)}.${config.localeExtension}`
 
     // Node.js runtime: read from filesystem
     if (typeof process !== 'undefined' && process.versions?.node) {
+      const pathMod = await import('path')
+      const baseDir = pathMod.resolve(process.cwd(), `public${config.localePath}`)
+      const resolved = pathMod.resolve(process.cwd(), `public${filePath}`)
+      if (!resolved.startsWith(baseDir + pathMod.sep)) {
+        throw new Error(`next-i18next: refused to read "public${filePath}", which is outside "public${config.localePath}"`)
+      }
       try {
         const fs = await import('fs/promises')
-        const pathMod = await import('path')
-        const resolved = pathMod.resolve(process.cwd(), `public${filePath}`)
         const content = await fs.readFile(resolved, 'utf-8')
         return JSON.parse(content)
       } catch {
@@ -189,8 +206,13 @@ const detectLanguage = cache(async (config: NormalizedConfig): Promise<string> =
   if (fromRoute) return fromRoute
 
   const headerList = await headers()
+  // the proxy sets this header, but a client can send it too: matched like the cookie, so only a
+  // supported language goes on to loadLanguages() and the backend
   const fromHeader = headerList.get(config.headerName)
-  if (fromHeader) return fromHeader
+  if (fromHeader) {
+    const match = findSupportedMatch(fromHeader, config.supportedLngs, config.nonExplicitSupportedLngs)
+    if (match) return match
+  }
 
   const cookieStore = await cookies()
   const cookieValue = cookieStore.get(config.cookieName)?.value
@@ -243,7 +265,13 @@ async function getTWith<
 ): Promise<GetTResult<Ns, KPrefix>> {
   const { config } = state
 
-  const lng = options.lng || await detectLanguage(config)
+  // An explicit lng often comes from the URL (`params.lng`): matched against supportedLngs too, with
+  // fallbackLng for an unsupported one (whose texts it showed before) and i18next's cimode kept
+  const lng = options.lng
+    ? (options.lng === 'cimode'
+        ? options.lng
+        : findSupportedMatch(options.lng, config.supportedLngs, config.nonExplicitSupportedLngs) ?? config.fallbackLng)
+    : await detectLanguage(config)
   const i18nInstance = await getSharedInstance(state)
 
   if (config.reloadOnPrerender && process.env.NODE_ENV !== 'production') {
