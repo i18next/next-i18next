@@ -1,3 +1,7 @@
+## Unreleased
+
+- **App Router: `getT()` matches the language header and the `lng` option against `supportedLngs`** - a client could send `x-i18next-current-language` itself (with `x-i18next-rewritten`, or on routes the proxy skips), and with `nonExplicitSupportedLngs` each made-up code stayed in the shared i18next instance; an unsupported `lng` now gives `fallbackLng`, whose texts it showed before, and `cimode` stays as it is. The default file loader also refuses paths outside the locale folder.
+
 ## 16.5.2
 
 - **Pages Router: namespaces in sub-folders are included when `serverSideTranslations` gets no namespaces** - without `namespacesRequired`, only the top level of the locale folder was scanned, so for `en/checkout/cart.json` the page got an empty `checkout` namespace and not the `checkout/cart` translations the server had loaded. Sub-folders are now scanned like the server's own namespace list does. Thanks @pcbeingused333 ([#2360](https://github.com/i18next/next-i18next/pull/2360))
