@@ -123,7 +123,7 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "The easiest way to translate your NextJs apps.",
+  "description": "next-i18next brings i18next to Next.js: language in the address, Server and Client Components, and the translations handed from the server to the browser.",
   "homepage": "https://www.i18next.com/next",
   "keywords": [
     "react",

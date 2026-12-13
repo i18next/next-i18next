@@ -34,7 +34,6 @@ babel.config.json
 
 # Misc
 .circleci
-.all-contributorsrc
 greenkeeper.json
 .github
 Procfile
