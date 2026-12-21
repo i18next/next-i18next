@@ -1,6 +1,6 @@
 // see docs: https://prettier.io/docs/en/options.html
 // also: https://prettier.io/docs/en/configuration.html
-// see example from a project on GitHub: https://github.com/tailwindlabs/tailwindcss/blob/master/prettier.config.js
+// see example from a project on GitHub: https://github.com/tailwindlabs/tailwindcss/blob/v3.4.17/prettier.config.js
 
 // editorconfig role is to configure your editor so that the code you write is already formatted while Prettier will format your already written code
 
