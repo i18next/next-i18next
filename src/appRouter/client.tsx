@@ -23,7 +23,10 @@ type $Tuple<T> = readonly [T?, ...T[]]
 
 export interface I18nProviderProps {
   children: React.ReactNode
-  /** Current language (detected on the server, passed from layout) */
+  /** Current language. A Server Component can leave it out: the provider then takes the language of the
+   *  request, its resources (that language and its fallbacks) and `supportedLngs`, `defaultNS`,
+   *  `fallbackLng` and the locale paths from the server config. Props you pass win. A Client
+   *  Component has no server config to read and must pass it. */
   language: string
   /** Server-loaded resources to hydrate the client instance */
   resources?: Resource
@@ -65,16 +68,14 @@ export interface I18nProviderProps {
  * ```tsx
  * // In app/[lng]/layout.tsx (Server Component)
  * import { I18nProvider } from 'next-i18next/client'
- * import { getT, getResources } from 'next-i18next/server'
+ * import { getT } from '@/i18n.server'
  *
- * export default async function Layout({ children, params }) {
- *   const { lng } = await params
- *   const { i18n } = await getT()
- *   const resources = getResources(i18n, ['common'])
+ * export default async function Layout({ children }) {
+ *   const { lng } = await getT()
  *   return (
- *     <I18nProvider language={lng} resources={resources}>
- *       {children}
- *     </I18nProvider>
+ *     <html lang={lng}>
+ *       <body><I18nProvider>{children}</I18nProvider></body>
+ *     </html>
  *   )
  * }
  * ```
@@ -92,8 +93,14 @@ export function I18nProvider({
   use = [],
   i18nextOptions = {},
   ssrBackend = false,
-}: I18nProviderProps) {
+}: Omit<I18nProviderProps, 'language'> & { language?: string }) {
   const [instance] = useState<I18NextClient>(() => {
+    if (!language && process.env.NODE_ENV === 'development') {
+      console.warn(
+        'next-i18next: I18nProvider has no `language`. It takes the language and the translations from the server ' +
+        'config only when a Server Component renders it; in a Client Component, pass `language` and `resources`.'
+      )
+    }
     const inst = createInstance()
     inst.use(initReactI18next)
 
@@ -213,12 +220,15 @@ function RouteLanguageSync({ i18n }: { i18n: I18NextClient }) {
 }
 
 // ---------------------------------------------------------------------------
-// useT — translation hook for Client Components
+// useT: translation hook for Client Components and synchronous Server Components
 // ---------------------------------------------------------------------------
 
 /**
- * Translation hook for Client Components in App Router.
- * Works in every mode: the language comes from I18nProvider, which follows the
+ * Translation hook for App Router components that are not `async`: Client Components, Server
+ * Components, and components without `'use client'` that both import. Server Components get the
+ * version in `client.react-server.tsx`, with the config from `initServerI18next`; in an `async`
+ * component use `await getT()`.
+ * In a Client Component the language comes from I18nProvider, which follows the
  * `[lng]` / `[locale]` route param when there is one. It does not subscribe to the
  * URL itself, so rewriting the URL does not re-render its callers.
  *

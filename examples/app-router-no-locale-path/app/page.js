@@ -1,23 +1,23 @@
 import Link from 'next/link'
-import { Trans } from 'react-i18next/TransWithoutContext'
+import { Trans } from 'next-i18next/client'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { getT } from '@/i18n.server'
 
 export default async function Page() {
-  const { t, i18n } = await getT()
+  const { t } = await getT()
   return (
     <>
       <main>
         <Header heading={t('h1')} />
         <h2>
-          <Trans t={t} i18n={i18n} i18nKey="welcome">
+          <Trans t={t} i18nKey="welcome">
             Welcome to Next.js 16 <small>with the App Router</small> and next-i18next
           </Trans>
         </h2>
         <div style={{ width: '100%' }}>
           <p>
-            <Trans t={t} i18n={i18n} i18nKey="blog.text">
+            <Trans t={t} i18nKey="blog.text">
               Check out the corresponding <a href={t('blog.link')}>blog post</a> describing this example.
             </Trans>
           </p>

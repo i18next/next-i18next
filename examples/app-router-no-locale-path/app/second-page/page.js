@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { Header } from '../components/Header'
 import { Footer } from '../components/Footer'
-import { getT } from '@/i18n.server'
+import { useT } from 'next-i18next/client'
 
-export default async function Page() {
-  const { t } = await getT('second-page')
+// A Server Component that is not async can use the hook, too
+export default function Page() {
+  const { t } = useT('second-page')
   return (
     <>
       <main>
@@ -15,7 +16,7 @@ export default async function Page() {
           </button>
         </Link>
       </main>
-      <Footer path="/second-page" />
+      <Footer />
     </>
   )
 }

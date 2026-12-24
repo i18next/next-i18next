@@ -5,11 +5,12 @@ This example shows how to use [next-i18next](https://github.com/i18next/next-i18
 URLs stay clean (`/about` instead of `/en/about`), and language switching is handled via `useChangeLanguage()`.
 
 It demonstrates:
-- Server Components using `getT()` from `i18n.server.js`, the server module made with `createServerI18next()`
+- Server Components using `getT()` from `i18n.server.js`, the server module made with `initServerI18next()`
 - Client Components using `useT()` from `next-i18next/client`
+- `Footer`: one component, without `'use client'`, that Server and Client Components both import; `useT()` and `Trans` work on both sides
 - Cookie-based language detection via `createProxy()` in `proxy.js` (no URL redirects)
 - `useChangeLanguage()` hook for switching languages
-- `I18nProvider` for client-side hydration
+- `I18nProvider` for client-side hydration, which takes the language and the translations from the server config
 
 ## Getting started
 

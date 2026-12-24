@@ -10,6 +10,8 @@ next-i18next brings [i18next](https://github.com/i18next/i18next) to Next.js: la
 npm install next-i18next i18next react-i18next
 ```
 
+With the App Router and Next.js before 16.3, see [what your version needs](https://www.i18next.com/next/app-router/setup#nextjs-before-163).
+
 ## Example
 
 A Server Component in the App Router, with the server module from the [setup](https://www.i18next.com/next/app-router/setup#5-server-module):
@@ -21,6 +23,18 @@ import { getT } from '@/i18n.server'
 export default async function Page() {
   const { t } = await getT()
   return <p>{t('loaves', { count: 3 })}</p>
+}
+```
+
+A component that is not `async` uses the hook, in Server and in Client Components:
+
+```tsx
+// components/Footer.tsx
+import { useT } from 'next-i18next/client'
+
+export function Footer() {
+  const { t } = useT('footer')
+  return <footer>{t('description')}</footer>
 }
 ```
 

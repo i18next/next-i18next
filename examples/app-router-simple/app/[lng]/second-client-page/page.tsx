@@ -3,8 +3,8 @@
 import * as React from 'react'
 import { useT } from 'next-i18next/client'
 import { Header } from '../components/Header'
-import { Footer } from '../components/Footer/client'
-import { Link } from '../components/Link/client'
+import { Footer } from '../components/Footer'
+import { Link } from '../components/Link'
 import { useRouter } from 'next/navigation'
 
 export default function Page() {

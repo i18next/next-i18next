@@ -52,6 +52,16 @@
       }
     },
     "./client": {
+      "react-server": {
+        "import": {
+          "types": "./dist/appRouter/client.d.mts",
+          "default": "./dist/appRouter/client.react-server.mjs"
+        },
+        "require": {
+          "types": "./dist/appRouter/client.d.cts",
+          "default": "./dist/appRouter/client.react-server.cjs"
+        }
+      },
       "import": {
         "types": "./dist/appRouter/client.d.mts",
         "default": "./dist/appRouter/client.mjs"
@@ -62,6 +72,16 @@
       }
     },
     "./icu": {
+      "react-server": {
+        "import": {
+          "types": "./dist/appRouter/icu.d.mts",
+          "default": "./dist/appRouter/icu.react-server.mjs"
+        },
+        "require": {
+          "types": "./dist/appRouter/icu.d.cts",
+          "default": "./dist/appRouter/icu.react-server.cjs"
+        }
+      },
       "import": {
         "types": "./dist/appRouter/icu.d.mts",
         "default": "./dist/appRouter/icu.mjs"
@@ -72,6 +92,16 @@
       }
     },
     "./mf2": {
+      "react-server": {
+        "import": {
+          "types": "./dist/appRouter/mf2.d.mts",
+          "default": "./dist/appRouter/mf2.react-server.mjs"
+        },
+        "require": {
+          "types": "./dist/appRouter/mf2.d.cts",
+          "default": "./dist/appRouter/mf2.react-server.cjs"
+        }
+      },
       "import": {
         "types": "./dist/appRouter/mf2.d.mts",
         "default": "./dist/appRouter/mf2.mjs"

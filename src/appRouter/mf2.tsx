@@ -9,6 +9,6 @@ import { I18nProvider as BaseI18nProvider, type I18nProviderProps } from './clie
  * in Unicode MessageFormat 2. Same as `next-i18next/icu`, for MF2: register `use: [MF2]`
  * in the server config as well.
  */
-export function I18nProvider({ use = [], ...props }: I18nProviderProps) {
+export function I18nProvider({ use = [], ...props }: Omit<I18nProviderProps, 'language'> & { language?: string }) {
   return <BaseI18nProvider {...props} use={[MF2, ...use]} />
 }

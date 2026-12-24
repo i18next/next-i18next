@@ -22,7 +22,7 @@ export default async function SecondPage({
           </Link>
         </div>
       </main>
-      <FooterServer locale={locale} />
+      <FooterServer />
     </>
   )
 }

@@ -4,7 +4,7 @@ import { useChangeLanguage } from 'next-i18next/client'
 import { useRouter } from "next/navigation"
 
 // languages comes from the i18next instance (i18n.options.supportedLngs), not from an
-// import of i18n.config: that config is server code — it carries the resourceLoader —
+// import of i18n.config: that config is server code (it carries the resourceLoader)
 // and importing it here would pull it into the browser bundle.
 export const LangSelect = ({ currentLanguage, languages = [] }) => {
   const router = useRouter()

@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useT } from 'next-i18next/client'
 import { Header } from '../components/Header'
-import { Footer } from '../components/Footer/client'
+import { Footer } from '../components/Footer'
 
 export default function Page() {
   const { t } = useT('second-client-page')
@@ -17,7 +17,7 @@ export default function Page() {
           </button>
         </Link>
       </main>
-      <Footer path="/second-client-page" />
+      <Footer />
     </>
   )
 }

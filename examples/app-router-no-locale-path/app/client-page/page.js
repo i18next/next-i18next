@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useT } from 'next-i18next/client'
 import { Header } from '../components/Header'
-import { Footer } from '../components/Footer/client'
+import { Footer } from '../components/Footer'
 import { useState } from 'react'
 
 export default function Page() {
@@ -27,7 +27,7 @@ export default function Page() {
           </button>
         </Link>
       </main>
-      <Footer path="/client-page" />
+      <Footer />
     </>
   )
 }

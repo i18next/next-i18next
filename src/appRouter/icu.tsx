@@ -18,9 +18,9 @@ import { I18nProvider as BaseI18nProvider, type I18nProviderProps } from './clie
  * // app/[lng]/layout.tsx (Server Component)
  * import { I18nProvider } from 'next-i18next/icu'
  *
- * <I18nProvider language={lng} resources={resources}>{children}</I18nProvider>
+ * <I18nProvider>{children}</I18nProvider>
  * ```
  */
-export function I18nProvider({ use = [], ...props }: I18nProviderProps) {
+export function I18nProvider({ use = [], ...props }: Omit<I18nProviderProps, 'language'> & { language?: string }) {
   return <BaseI18nProvider {...props} use={[ICU, ...use]} />
 }

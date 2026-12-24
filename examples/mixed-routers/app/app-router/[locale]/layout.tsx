@@ -1,21 +1,17 @@
 import { I18nProvider } from 'next-i18next/client'
-import { getT, getResources } from '@/i18n.server'
+import { getT } from '@/i18n.server'
 import i18nConfig from '../../../i18n.config'
 import type { ReactNode } from 'react'
 
 export default async function AppRouterLayout({
   children,
-  params,
 }: {
   children: ReactNode
-  params: Promise<{ locale: string }>
 }) {
-  const { locale } = await params
-  const { t, i18n } = await getT('common', { lng: locale })
-  const resources = getResources(i18n, i18nConfig.ns!)
+  const { t, lng } = await getT('common')
 
   return (
-    <html lang={locale}>
+    <html lang={lng}>
       <head>
         <title>{t('title')}</title>
         <link
@@ -38,13 +34,7 @@ export default async function AppRouterLayout({
         />
       </head>
       <body>
-        <I18nProvider
-          language={locale}
-          supportedLngs={i18nConfig.supportedLngs}
-          resources={resources}
-        >
-          {children}
-        </I18nProvider>
+        <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
   )

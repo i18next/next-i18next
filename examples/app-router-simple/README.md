@@ -3,10 +3,11 @@
 This example shows how to use [next-i18next](https://github.com/i18next/next-i18next) v16 with the Next.js App Router and locale-in-path routing (`/en/about`, `/de/about`).
 
 It demonstrates:
-- Server Components using `getT()` from `i18n.server.ts`, the server module made with `createServerI18next()`
+- Server Components using `getT()` from `i18n.server.ts`, the server module made with `initServerI18next()`
 - Client Components using `useT()` from `next-i18next/client`
+- `Footer` and `Link`: one component each, without `'use client'`, that Server and Client Components both import; `useT()` and `Trans` work on both sides
 - Language detection and routing via `createProxy()` in `proxy.ts`
-- `I18nProvider` for client-side hydration
+- `I18nProvider` for client-side hydration, which takes the language and the translations from the server config
 - `generateStaticParams` for static generation of all locales
 - `Trans` component usage in both server and client components
 

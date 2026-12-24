@@ -1,4 +1,4 @@
-import { Trans } from 'react-i18next/TransWithoutContext'
+import { Trans } from 'next-i18next/client'
 import { getT } from '@/i18n.server'
 import Link from 'next/link'
 import { FooterServer } from './components/FooterServer'
@@ -9,7 +9,7 @@ export default async function AppRouterHome({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const { t, i18n } = await getT('common', { lng: locale })
+  const { t } = await getT('common', { lng: locale })
   const changeTo = locale === 'en' ? 'de' : 'en'
 
   return (
@@ -48,7 +48,7 @@ export default async function AppRouterHome({
             {t('blog.v16.question')}
           </h3>
           <p className="card-text">
-            <Trans i18nKey="blog.v16.answer" t={t} i18n={i18n}>
+            <Trans i18nKey="blog.v16.answer" t={t}>
               Check out
               <a href={t('blog.v16.link')}>the blog post</a> for the full story.
             </Trans>
@@ -67,7 +67,7 @@ export default async function AppRouterHome({
             {t('blog.appDir.question')}
           </h3>
           <p className="card-text">
-            <Trans i18nKey="blog.appDir.answer" t={t} i18n={i18n}>
+            <Trans i18nKey="blog.appDir.answer" t={t}>
               Then check out
               <a href={t('blog.appDir.link')}>this blog post</a>.
             </Trans>
@@ -86,7 +86,7 @@ export default async function AppRouterHome({
             {t('blog.mcp.question')}
           </h3>
           <p className="card-text">
-            <Trans i18nKey="blog.mcp.answer" t={t} i18n={i18n}>
+            <Trans i18nKey="blog.mcp.answer" t={t}>
               Check out
               <a href={t('blog.mcp.link')}>this blog post</a> to learn more.
             </Trans>
@@ -113,7 +113,7 @@ export default async function AppRouterHome({
           </a>
         </div>
       </main>
-      <FooterServer locale={locale} />
+      <FooterServer />
     </>
   )
 }

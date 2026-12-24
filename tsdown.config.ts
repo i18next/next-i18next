@@ -44,6 +44,25 @@ export default defineConfig([
       ],
     },
   },
+  // ── App Router: what Server Components get for client, icu and mf2 (the `react-server` export
+  //    condition). The 'use client' files stay imports, or Next.js would not see their client boundary ──
+  {
+    ...appRouterCommon,
+    entry: {
+      'client.react-server': 'src/appRouter/client.react-server.tsx',
+      'icu.react-server': 'src/appRouter/icu.react-server.tsx',
+      'mf2.react-server': 'src/appRouter/mf2.react-server.tsx',
+    },
+    plugins: [{
+      name: 'client-files-stay-imports',
+      resolveId: (id: string) => (/^\.\/(client|icu|mf2)$/.test(id) ? { id, external: true } : null),
+    }],
+    outputOptions: (options, format) => ({
+      ...options,
+      paths: (id: string) => (/^\.\/(client|icu|mf2)$/.test(id) ? `${id}.${format === 'cjs' ? 'cjs' : 'mjs'}` : id),
+    }),
+    deps: { neverBundle: ['react', 'react/jsx-runtime', 'i18next', 'react-i18next/TransWithoutContext'] },
+  },
   // ── App Router: client (icu/mf2 import client.mjs, so the provider exists once) ──
   {
     ...appRouterCommon,
