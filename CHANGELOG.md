@@ -1,4 +1,4 @@
-## Unreleased
+## 16.6.0
 
 - **App Router: `useT` from `next-i18next/client` works in Server Components, too** - a component without `'use client'` that is not `async` can now be imported by Server and Client Components alike, so a footer or a link no longer needs a server version and a client version. In a Server Component, `useT()` loads the namespace and returns `t` and an `i18n` in the language of the request. It uses the config set with `initServerI18next`. `createServerI18next` does not set one: with only that, `useT()` throws an error that says what to change. In an `async` component use `await getT()` as before.
 - **App Router: `initServerI18next` returns `{ getT, getResources, generateI18nStaticParams }`** - so your server module can be `export const { getT } = initServerI18next(i18nConfig)`, and sets the config of the app at the same time. An app has only one such config: with several, one per tenant or per root layout, keep `createServerI18next`, which works as before. In development, calling `initServerI18next` again with a new config object (Fast Refresh) now creates the i18next instance anew, so an edit of the config is picked up without a restart.
