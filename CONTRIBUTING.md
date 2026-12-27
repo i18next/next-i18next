@@ -23,23 +23,17 @@ Useful commands:
 | `npm run typecheck`      | Run typescript typechecking.                                           |
 | `npm run test`           | Run unit tests.                                                        |
 | `npm run build`          | Run a build (creates dist files in ./dist folder)                      |
-| `npm run check-dist`     | Check dist files for ecmascript compliance (requires build).           |
-| `npm run check-size`     | Ensure dist files are under a certain size threshold (requires build). |
-| `npm run check-size:why` | Open treemap of dist files (requires build)                            |
 | `npm run clean`          | Clean all dist files.                                                  |
 
 ## E2E testing
 
-First ensure the `examples/simple` app is installed.
+The E2E tests run against `examples/pages-router-simple`. To test the local
+build of next-i18next, follow the same steps as CI from the repository root:
 
 ```bash
-npm run install:example:simple
-```
-
-To run the e2e test suite
-
-```bash
-npm run build && npm run move-build-to-examples
+npm run install:examples
+npm run build
+npm run move-build-to-examples
 npm run build:examples
 npm run test:e2e
 ```
